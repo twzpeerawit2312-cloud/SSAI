@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ระบบส่งงาน">
+<meta name="theme-color" content="#2563eb">
+<title>ระบบส่งงาน — Course Assignment Portal</title>
+<link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Crect x='38' y='44' width='104' height='92' rx='18' fill='%23ffffff' fill-opacity='0.95'/%3E%3Cpath d='M62 76h56M62 96h38' stroke='%232563eb' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='126' cy='124' r='24' fill='%2310b981'/%3E%3Cpath d='M116 124l7 7 14-15' stroke='%23ffffff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link id="favicon-link" rel="icon" type="image/png" href="">
+<link id="pwa-manifest-link" rel="manifest" href="">
+<style>
+  :root {
+    --font-main: "IBM Plex Sans Thai", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", "Sukhumvit Set", "Kanit", "Sarabun", sans-serif;
+    --bg-canvas: #eef3fb;
+    --glass-surface: rgba(255, 255, 255, 0.74);
+    --glass-elevated: rgba(255, 255, 255, 0.90);
+    --glass-muted: rgba(241, 246, 255, 0.64);
+    --glass-border: rgba(255, 255, 255, 0.92);
+    --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    --glass-blur: blur(20px) saturate(160%);
+    --orb-a: rgba(37, 99, 235, 0.18);
+    --orb-b: rgba(99, 102, 241, 0.16);
+    --orb-c: rgba(14, 165, 233, 0.14);
+    --input-bg: rgba(255, 255, 255, 0.88);
+    --line-soft: rgba(15, 23, 42, 0.09);
+    --line-strong: rgba(15, 23, 42, 0.18);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.13);
+    --success: #059669;
+    --success-soft: rgba(5, 150, 105, 0.14);
+    --warning: #d97706;
+    --warning-soft: rgba(217, 119, 6, 0.14);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.14);
+    --shadow-card: 0 14px 34px rgba(15, 23, 42, 0.09);
+    --shadow-modal: 0 26px 64px rgba(15, 23, 42, 0.18);
+    --r-sm: 12px;
+    --r-md: 18px;
+    --r-lg: 24px;
+  }
+
+  [data-theme="dark"] {
+    --bg-canvas: #070b14;
+    --glass-surface: rgba(17, 25, 42, 0.70);
+    --glass-elevated: rgba(24, 35, 58, 0.86);
+    --glass-muted: rgba(12, 19, 33, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --glass-blur: blur(22px) saturate(165%);
+    --orb-a: rgba(59, 130, 246, 0.22);
+    --orb-b: rgba(124, 58, 237, 0.18);
+    --orb-c: rgba(6, 182, 212, 0.14);
+    --input-bg: rgba(10, 16, 28, 0.80);
+    --line-soft: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-soft: rgba(59, 130, 246, 0.20);
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.18);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.18);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.18);
+    --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.45);
+    --shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.68);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+  }
+
+  html, body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .ambient-orb {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(76px);
+    pointer-events: none;
+  }
+  .orb-left {
+    width: 46vw;
+    height: 46vw;
+    top: -12vw;
+    left: -10vw;
+    background: radial-gradient(circle, var(--orb-a), var(--orb-b) 68%, transparent);
+  }
+  .orb-right {
+    width: 44vw;
+    height: 44vw;
+    bottom: -12vw;
+    right: -10vw;
+    background: radial-gradient(circle, var(--orb-c), var(--orb-b) 68%, transparent);
+  }
+
+  .hidden { display: none !important; }
+
+  .glass-box {
+    background: var(--glass-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-card), var(--glass-inner);
+  }
+
+  /* Theme Switcher */
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--glass-muted);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inner);
+  }
+  .theme-opt {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+  .theme-opt.active {
+    background: linear-gradient(135deg, var(--accent), #4f46e5);
+    color: #ffffff;
+  }
+
+  /* Cloud Status Indicator */
+  .cloud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid rgba(5, 150, 105, 0.28);
+    white-space: nowrap;
+  }
+  .cloud-pill.syncing {
+    background: var(--warning-soft);
+    color: var(--warning);
+    border-color: rgba(217, 119, 6, 0.28);
+  }
+  .cloud-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* ==================== HORIZONTAL LOGIN SCREEN ==================== */
+  .login-theme-corner {
+    position: fixed;
+    top: calc(18px + env(safe-area-inset-top));
+    right: calc(22px + env(safe-area-inset-right));
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .login-stage {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .login-horiz-card {
+    width: 100%;
+    max-width: 920px;
+    border-radius: var(--r-lg);
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    overflow: hidden;
+  }
+  .login-left-col {
+    padding: 34px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(99, 102, 241, 0.06));
+    border-right: 1px solid var(--glass-border);
+  }
+  .login-right-col {
+    padding: 34px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--glass-elevated);
+  }
+  .brand-emblem {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--accent), #4f46e5);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
+  }
+  .login-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .login-feat-item {
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  /* Inputs & Forms */
+  .form-item { margin-bottom: 14px; }
+  .form-lbl {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .ui-input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--line-strong);
+    color: var(--text-primary);
+    border-radius: var(--r-sm);
+    padding: 10px 14px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ui-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  textarea.ui-input {
+    min-height: 86px;
+    resize: vertical;
+  }
+  .pass-eye {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+  }
+
+  /* Buttons */
+  .ui-btn {
+    border: none;
+    border-radius: var(--r-sm);
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .ui-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .ui-btn-block { width: 100%; }
+  .ui-btn-primary {
+    background: linear-gradient(135deg, var(--accent), #4f46e5);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+  }
+  .ui-btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+  .ui-btn-glass {
+    background: var(--glass-muted);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-inner);
+  }
+  .ui-btn-glass:hover:not(:disabled) { background: var(--glass-elevated); border-color: var(--accent); }
+  .ui-btn-success { background: var(--success); color: #fff; }
+  .ui-btn-danger { background: var(--danger); color: #fff; }
+  .ui-btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+  /* ==================== HORIZONTAL WORKSPACE ==================== */
+  .workspace-wrap {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .horiz-header {
+    margin: 12px 20px 0;
+    padding: 10px 18px;
+    border-radius: var(--r-md);
+    position: sticky;
+    top: calc(12px + env(safe-area-inset-top));
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .horiz-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .horiz-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 13px;
+    background: var(--glass-muted);
+    border: 1px solid var(--line-soft);
+  }
+  .horiz-nav-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .horiz-nav-tab:hover {
+    background: var(--glass-surface);
+    color: var(--text-primary);
+  }
+  .horiz-nav-tab.active {
+    background: linear-gradient(135deg, var(--accent), #4f46e5);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+  .horiz-header-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .clock-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--glass-muted);
+    border: 1px solid var(--line-soft);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .user-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--glass-muted);
+    border: 1px solid var(--glass-border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  .role-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .role-admin { background: var(--danger-soft); color: var(--danger); }
+  .role-teacher { background: var(--warning-soft); color: var(--warning); }
+  .role-student { background: var(--accent-soft); color: var(--accent); }
+
+  .horiz-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 18px 20px calc(56px + env(safe-area-inset-bottom));
+  }
+
+  /* Horizontal Grids & Cards */
+  .section-card {
+    border-radius: var(--r-md);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .kpi-row-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-tile {
+    border-radius: var(--r-md);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .kpi-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .kpi-val {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .two-col-horiz {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .assignment-horiz-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr auto;
+    gap: 16px;
+    align-items: center;
+  }
+
+  /* Status Tags */
+  .status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tag-ok { background: var(--success-soft); color: var(--success); border: 1px solid rgba(5, 150, 105, 0.28); }
+  .tag-warn { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(217, 119, 6, 0.28); }
+  .tag-late { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(220, 38, 38, 0.28); }
+  .tag-info { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(37, 99, 235, 0.28); }
+
+  /* Toolbar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    background: var(--glass-muted);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 16px;
+  }
+
+  /* Tables */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-soft);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+  }
+  th {
+    background: var(--glass-muted);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .code-chip {
+    background: var(--input-bg);
+    border: 1px solid var(--line-strong);
+    padding: 3px 8px;
+    border-radius: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+  }
+
+  /* Proof & Prompt */
+  .proof-thumb {
+    width: 100%;
+    max-height: 210px;
+    object-fit: cover;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--glass-border);
+    cursor: zoom-in;
+  }
+  .prompt-display {
+    background: var(--input-bg);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-sm);
+    padding: 11px 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Segmented Mode Tabs */
+  .mode-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mode-btn {
+    flex: 1;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--input-bg);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .mode-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Modals */
+  .dialog-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 22, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .dialog-box {
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: var(--r-lg);
+    padding: 24px 26px;
+  }
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .dialog-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-muted);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 22px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toast-item {
+    background: var(--glass-elevated);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: var(--r-sm);
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: var(--shadow-card), var(--glass-inner);
+  }
+  .toast-item.success { border-left-color: var(--success); }
+  .toast-item.error { border-left-color: var(--danger); }
+  .toast-item.warning { border-left-color: var(--warning); }
+
+  @media (max-width: 1024px) {
+    .kpi-row-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .assignment-horiz-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .login-horiz-card { grid-template-columns: 1fr; max-width: 460px; }
+    .login-left-col { border-right: none; border-bottom: 1px solid var(--glass-border); padding: 24px; }
+    .login-right-col { padding: 24px; }
+    .two-col-horiz { grid-template-columns: 1fr; }
+    .horiz-header { margin: 8px 12px 0; padding: 10px 14px; }
+    .horiz-main { padding: 14px 12px 56px; }
+  }
+  @media (max-width: 560px) {
+    .kpi-row-4 { grid-template-columns: 1fr; }
+    .login-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Non-blocking Ambient Light Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-left"></div>
+    <div class="ambient-orb orb-right"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Theme Switcher & Home Screen Install on Login -->
+  <div id="login-theme-switcher" class="login-theme-corner">
+    <span class="cloud-pill syncing" id="login-cloud-badge"><span class="cloud-dot"></span> <span id="login-cloud-text">กำลังเชื่อมต่อคลาวด์...</span></span>
+    <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" data-open-install-guide="1">📲 เพิ่มลงหน้าจอโฮม</button>
+    <div class="theme-switch">
+      <button type="button" class="theme-opt" data-theme-set="light">☀️ ธีมสว่าง</button>
+      <button type="button" class="theme-opt" data-theme-set="dark">🌙 ธีมมืด</button>
+    </div>
+  </div>
+
+  <!-- ==================== 1. LOGIN VIEW ==================== -->
+  <div id="login-view" class="login-stage">
+    <div class="login-horiz-card glass-box">
+      <div class="login-left-col">
+        <div>
+          <div class="brand-emblem">🎬</div>
+          <h1 style="font-size:24px; font-weight:800; margin-top:14px; letter-spacing:-0.2px;">Course Assignment Portal</h1>
+          <p style="font-size:14px; color:var(--text-secondary); margin-top:6px;">
+            ระบบส่งงานและตรวจงานคอร์สเรียนทำการ์ตูน AI ในรูปแบบ Liquid Glass แนวนอน ซิงค์ข้อมูลทุกเครื่องแบบ Real-Time อัตโนมัติ
+          </p>
+        </div>
+
+        <div class="login-features">
+          <div class="login-feat-item">
+            <div style="font-weight:800; color:var(--accent);">☁️ ซิงค์ทุกเครื่องทันที</div>
+            <div style="color:var(--text-muted); margin-top:2px;">เปลี่ยนรหัสหรือส่งงานข้อมูลตรงกันทุกอุปกรณ์</div>
+          </div>
+          <div class="login-feat-item">
+            <div style="font-weight:800; color:var(--warning);">📸 แคปหน้าจอ + วิดีโอ</div>
+            <div style="color:var(--text-muted); margin-top:2px;">ยืนยันการใช้คำสั่งและตรวจเวลาส่งอัตโนมัติ</div>
+          </div>
+          <div class="login-feat-item">
+            <div style="font-weight:800; color:var(--success);">📲 แอปหน้าจอโฮม</div>
+            <div style="color:var(--text-muted); margin-top:2px;">เพิ่มลงหน้าจอโฮมบน Safari ใช้งานเต็มจอ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-right-col">
+        <div style="font-size:18px; font-weight:800; margin-bottom:4px;">เข้าสู่ระบบ</div>
+        <div style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">กรอกชื่อผู้ใช้และรหัสผ่านที่ได้รับจากผู้ดูแลเว็บไซต์หรือคุณครู</div>
+
+        <form id="login-form">
+          <div class="form-item">
+            <label class="form-lbl" for="login-username">ชื่อผู้ใช้ (Username)</label>
+            <input type="text" id="login-username" class="ui-input" placeholder="กรอกชื่อผู้ใช้" required autocomplete="username">
+          </div>
+
+          <div class="form-item">
+            <label class="form-lbl" for="login-password">รหัสผ่าน (Password)</label>
+            <div class="input-group">
+              <input type="password" id="login-password" class="ui-input" placeholder="กรอกรหัสผ่าน" required autocomplete="current-password">
+              <button type="button" class="pass-eye" data-toggle-pass="login-password" title="แสดง/ซ่อนรหัสผ่าน">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="ui-btn ui-btn-primary ui-btn-block" style="padding:11px; margin-top:6px;">
+            เข้าสู่ระบบ
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. HORIZONTAL WORKSPACE ==================== -->
+  <div id="workspace-view" class="workspace-wrap hidden">
+    <header class="horiz-header glass-box">
+      <div class="horiz-brand">
+        <div class="brand-emblem" style="width:38px; height:38px; font-size:18px; border-radius:12px;">🎬</div>
+        <div>
+          <div style="font-weight:800; font-size:15px; line-height:1.15;">Course Assignment Portal</div>
+          <div style="font-size:11px; color:var(--text-muted);">Cloud Real-Time Liquid Glass</div>
+        </div>
+      </div>
+
+      <nav id="horiz-nav-tabs" class="horiz-nav-bar" aria-label="เมนูหลักแนวนอน"></nav>
+
+      <div class="horiz-header-right">
+        <span class="cloud-pill" id="header-cloud-badge"><span class="cloud-dot"></span> <span id="header-cloud-text">เชื่อมต่อคลาวด์ออนไลน์แล้ว - ข้อมูลตรงกันทุกเครื่อง</span></span>
+        <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" id="btn-force-sync" title="ดึงข้อมูลล่าสุดจากฐานข้อมูลกลาง">🔄 ซิงค์ข้อมูลล่าสุด</button>
+
+        <span class="clock-pill" id="live-clock-pill">🕒 ...</span>
+
+        <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" data-open-install-guide="1">📲 เพิ่มลงหน้าจอโฮม</button>
+        <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" id="btn-export-json" title="ส่งออกข้อมูล JSON">💾 ส่งออก JSON</button>
+
+        <div class="theme-switch">
+          <button type="button" class="theme-opt" data-theme-set="light">☀️ สว่าง</button>
+          <button type="button" class="theme-opt" data-theme-set="dark">🌙 มืด</button>
+        </div>
+
+        <div class="user-badge-pill">
+          <strong id="header-user-name">ผู้ใช้</strong>
+          <span id="header-user-role" class="role-pill">บทบาท</span>
+        </div>
+
+        <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" id="btn-logout">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <main class="horiz-main">
+      <!-- Student View -->
+      <section id="view-student" class="hidden">
+        <div class="kpi-row-4" id="student-kpi-row"></div>
+        <div class="section-head">
+          <div>
+            <h2 style="font-size:20px; font-weight:800;">📚 รายการงานที่ได้รับมอบหมาย</h2>
+            <p style="font-size:13px; color:var(--text-muted);">ตรวจสอบกำหนดส่ง แนบรูปแคปหน้าจอยืนยันการใช้คำสั่ง และส่งวิดีโอผลงาน</p>
+          </div>
+        </div>
+        <div id="student-assignments-list"></div>
+      </section>
+
+      <!-- Teacher View -->
+      <section id="view-teacher" class="hidden">
+        <div class="kpi-row-4" id="teacher-kpi-row"></div>
+
+        <div id="teacher-panel-grading">
+          <div class="section-card glass-box">
+            <div class="section-head">
+              <div>
+                <h2 style="font-size:19px; font-weight:800;">✅ ระบบตรวจงานผู้เรียน</h2>
+                <p style="font-size:13px; color:var(--text-muted);">ตรวจสอบรูปแคปหน้าจอยืนยันการใช้พรอมต์ เปิดดูวิดีโอ ให้คะแนน และคอมเมนต์กลับ</p>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <input type="text" id="teacher-search-input" class="ui-input" style="max-width:250px; padding:7px 11px; font-size:13px;" placeholder="🔍 ค้นหาผู้เรียนหรือพรอมต์...">
+              <select id="teacher-task-select" class="ui-input" style="width:auto; padding:7px 11px; font-size:13px;">
+                <option value="all">ทุกงาน</option>
+              </select>
+              <button type="button" class="ui-btn ui-btn-sm ui-btn-primary" data-t-filter="all">ทั้งหมด</button>
+              <button type="button" class="ui-btn ui-btn-sm ui-btn-glass" data-t-filter="pending">รอตรวจ</button>
+              <button type="button" class="ui-btn ui-btn-sm ui-btn-glass" data-t-filter="reviewed">ตรวจแล้ว</button>
+              <button type="button" class="ui-btn ui-btn-sm ui-btn-glass" data-t-filter="late">ส่งช้า (โดนทำโทษ x2)</button>
+            </div>
+
+            <div id="teacher-submissions-list"></div>
+          </div>
+        </div>
+
+        <div id="teacher-panel-assignments" class="hidden">
+          <div class="section-card glass-box">
+            <div class="section-head">
+              <div>
+                <h2 style="font-size:19px; font-weight:800;">📌 จัดการโจทย์งานและกำหนดส่ง</h2>
+                <p style="font-size:13px; color:var(--text-muted);">เพิ่มงานใหม่หรือแก้ไขรายละเอียดและกำหนดส่งงาน</p>
+              </div>
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-open-assignment="">+ เพิ่มงานใหม่</button>
+            </div>
+            <div id="teacher-assignments-list"></div>
+          </div>
+        </div>
+
+        <div id="teacher-panel-students" class="hidden">
+          <div class="section-card glass-box">
+            <div class="section-head">
+              <div>
+                <h2 style="font-size:19px; font-weight:800;">👥 รายชื่อผู้เรียนและจัดการรหัสผ่าน</h2>
+                <p style="font-size:13px; color:var(--text-muted);">ตรวจสอบสถานะงานชิ้นที่ 1 และเปลี่ยนรหัสผ่านให้ผู้เรียนได้ทันที</p>
+              </div>
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-open-user-role="student">+ เพิ่มผู้เรียน</button>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ชื่อผู้เรียน</th>
+                    <th>ชื่อผู้ใช้</th>
+                    <th>รหัสผ่าน</th>
+                    <th>สถานะงานชิ้นที่ 1</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin View -->
+      <section id="view-admin" class="hidden">
+        <div class="kpi-row-4" id="admin-kpi-row"></div>
+
+        <div id="admin-panel-users">
+          <div class="section-card glass-box">
+            <div class="section-head">
+              <div>
+                <h2 style="font-size:19px; font-weight:800;">🔐 ตรวจสอบรหัสผ่านและจัดการบัญชีผู้ใช้ทั้งหมด</h2>
+                <p style="font-size:13px; color:var(--text-muted);">ดูรหัสผ่านของคุณครูและผู้เรียน คัดลอกรหัสส่งให้ผู้เรียน เพิ่มบัญชีใหม่ และเปลี่ยนรหัสผ่านได้เสมอ (ซิงค์ข้ามเครื่องทันที)</p>
+              </div>
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-open-user="">+ เพิ่มบัญชีคุณครู / ผู้เรียน</button>
+            </div>
+
+            <div class="filter-bar">
+              <input type="text" id="admin-user-search" class="ui-input" style="max-width:270px; padding:7px 11px; font-size:13px;" placeholder="🔍 ค้นหาชื่อหรือชื่อผู้ใช้...">
+              <select id="admin-role-filter" class="ui-input" style="width:auto; padding:7px 11px; font-size:13px;">
+                <option value="all">ทุกบทบาท</option>
+                <option value="admin">ผู้ดูแล (Admin)</option>
+                <option value="teacher">คุณครู (Teacher)</option>
+                <option value="student">ผู้เรียน (Student)</option>
+              </select>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>บทบาท</th>
+                    <th>ชื่อแสดงผล</th>
+                    <th>ชื่อผู้ใช้</th>
+                    <th>รหัสผ่าน</th>
+                    <th>เครื่องมือ</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-panel-grading" class="hidden">
+          <div class="section-card glass-box">
+            <div class="section-head">
+              <div>
+                <h2 style="font-size:19px; font-weight:800;">📝 ภาพรวมการส่งงานและตรวจงานทั้งหมด</h2>
+                <p style="font-size:13px; color:var(--text-muted);">ตรวจสอบหลักฐานทั้งหมดและช่วยบันทึกผลการตรวจงานได้</p>
+              </div>
+            </div>
+            <div id="admin-submissions-list"></div>
+          </div>
+        </div>
+
+        <div id="admin-panel-assignments" class="hidden">
+          <div class="section-card glass-box">
+            <div class="section-head">
+              <div>
+                <h2 style="font-size:19px; font-weight:800;">📌 จัดการโจทย์งาน</h2>
+                <p style="font-size:13px; color:var(--text-muted);">เพิ่มหรือแก้ไขหัวข้องานและเวลาปิดรับงาน</p>
+              </div>
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-open-assignment="">+ เพิ่มงานใหม่</button>
+            </div>
+            <div id="admin-assignments-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Student Submission Modal -->
+  <div id="modal-submit" class="dialog-overlay hidden">
+    <div class="dialog-box glass-box">
+      <div class="dialog-head">
+        <h3 style="font-size:18px; font-weight:800;">📤 ส่งงานคอร์สเรียนทำการ์ตูน AI</h3>
+        <button type="button" class="dialog-close" data-close-modal="modal-submit">✕</button>
+      </div>
+
+      <div id="submit-deadline-banner" style="margin-bottom:14px;"></div>
+
+      <form id="submit-work-form">
+        <input type="hidden" id="sub-assignment-id">
+
+        <div class="two-col-horiz">
+          <!-- Screenshot Proof -->
+          <div class="form-item">
+            <label class="form-lbl">1. รูปภาพแคปหน้าจอยืนยันการใช้คำสั่ง <span style="color:var(--danger);">*บังคับแนบ</span></label>
+            <div class="mode-bar">
+              <button type="button" class="mode-btn active" id="btn-img-mode-file">🖼️ อัปโหลดไฟล์รูป</button>
+              <button type="button" class="mode-btn" id="btn-img-mode-url">🔗 วางลิงก์รูปภาพ</button>
+            </div>
+
+            <div id="panel-img-file">
+              <input type="file" id="sub-img-file" accept="image/*" class="ui-input">
+            </div>
+
+            <div id="panel-img-url" class="hidden">
+              <div style="display:flex; gap:8px;">
+                <input type="url" id="sub-img-url" class="ui-input" placeholder="วางลิงก์รูปภาพ เช่น https://...">
+                <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" id="btn-preview-img-url">ดูรูป</button>
+              </div>
+            </div>
+
+            <div id="sub-img-preview-box" class="hidden" style="margin-top:10px;">
+              <img id="sub-img-preview" class="proof-thumb" alt="ตัวอย่างรูปแคปหน้าจอ">
+              <button type="button" class="ui-btn ui-btn-danger ui-btn-sm" style="margin-top:6px;" id="btn-clear-img">ลบรูปภาพนี้</button>
+            </div>
+          </div>
+
+          <!-- Video Proof -->
+          <div class="form-item">
+            <label class="form-lbl">2. วิดีโอผลงาน <span style="color:var(--danger);">*บังคับแนบ</span></label>
+            <div class="mode-bar">
+              <button type="button" class="mode-btn active" id="btn-vid-mode-url">🔗 วางลิงก์วิดีโอ</button>
+              <button type="button" class="mode-btn" id="btn-vid-mode-file">🎬 อัปโหลดไฟล์วิดีโอ</button>
+            </div>
+
+            <div id="panel-vid-url">
+              <input type="url" id="sub-vid-url" class="ui-input" placeholder="วางลิงก์วิดีโอผลงาน เช่น https://drive.google.com/...">
+            </div>
+
+            <div id="panel-vid-file" class="hidden">
+              <input type="file" id="sub-vid-file" accept="video/*" class="ui-input">
+              <div id="sub-vid-preview-box" class="hidden" style="margin-top:10px;">
+                <video id="sub-vid-player" controls style="width:100%; max-height:190px; border-radius:10px; background:#000;"></video>
+                <div id="sub-vid-filename" style="font-size:12px; color:var(--success); margin-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-horiz">
+          <div class="form-item">
+            <label class="form-lbl">3. พรอมต์คำสั่งที่ใช้จริง <span style="color:var(--danger);">*บังคับกรอก</span></label>
+            <textarea id="sub-prompt" class="ui-input" placeholder="วางพรอมต์คำสั่งทำให้คลิปวิดีโอสวยขึ้นตามที่เรียน..." required></textarea>
+          </div>
+          <div class="form-item">
+            <label class="form-lbl">4. หมายเหตุเพิ่มเติมถึงผู้สอน (ถ้ามี)</label>
+            <textarea id="sub-note" class="ui-input" placeholder="เช่น แนวอบอุ่น / แนวดราม่า หรือรายละเอียดเพิ่มเติม..."></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:10px;">
+          <button type="button" class="ui-btn ui-btn-glass" data-close-modal="modal-submit">ยกเลิก</button>
+          <button type="submit" id="btn-submit-work-save" class="ui-btn ui-btn-primary">ยืนยันการส่งงาน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Teacher / Admin Grade Modal -->
+  <div id="modal-grade" class="dialog-overlay hidden">
+    <div class="dialog-box glass-box" style="max-width:640px;">
+      <div class="dialog-head">
+        <h3 style="font-size:18px; font-weight:800;">✅ ตรวจงานและให้คะแนน</h3>
+        <button type="button" class="dialog-close" data-close-modal="modal-grade">✕</button>
+      </div>
+
+      <div id="grade-meta-box" style="margin-bottom:14px;"></div>
+
+      <form id="grade-work-form">
+        <input type="hidden" id="grade-sub-id">
+
+        <div class="two-col-horiz">
+          <div class="form-item">
+            <label class="form-lbl">สถานะการตรวจงาน</label>
+            <select id="grade-status" class="ui-input">
+              <option value="reviewed">✅ ผ่านแล้ว (ปกติ)</option>
+              <option value="penalty_x2">⚠️ ผ่าน (ส่งช้า โดนทำโทษ x2)</option>
+              <option value="revision">🔄 ให้แก้ไข / ส่งใหม่</option>
+              <option value="pending">⏳ รอตรวจ</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label class="form-lbl">คะแนน / ผลการประเมิน</label>
+            <input type="text" id="grade-score" class="ui-input" placeholder="เช่น 10/10 หรือ ดีมาก">
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-lbl">คอมเมนต์ / ข้อเสนอแนะถึงผู้เรียน</label>
+          <textarea id="grade-feedback" class="ui-input" placeholder="พิมพ์ข้อเสนอแนะเกี่ยวกับพรอมต์คำสั่งหรือวิดีโอ..."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="ui-btn ui-btn-glass" data-close-modal="modal-grade">ปิด</button>
+          <button type="submit" class="ui-btn ui-btn-success">บันทึกผลการตรวจ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: User Account Modal -->
+  <div id="modal-user" class="dialog-overlay hidden">
+    <div class="dialog-box glass-box" style="max-width:540px;">
+      <div class="dialog-head">
+        <h3 id="modal-user-heading" style="font-size:18px; font-weight:800;">เพิ่มบัญชีผู้ใช้งาน</h3>
+        <button type="button" class="dialog-close" data-close-modal="modal-user">✕</button>
+      </div>
+
+      <form id="user-account-form">
+        <input type="hidden" id="user-edit-id">
+
+        <div class="two-col-horiz">
+          <div class="form-item" id="user-role-group">
+            <label class="form-lbl">บทบาท</label>
+            <select id="user-role" class="ui-input">
+              <option value="student">🎓 ผู้เรียน (Student)</option>
+              <option value="teacher">👨‍🏫 คุณครู (Teacher)</option>
+              <option value="admin">🛡️ ผู้ดูแล (Admin)</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label class="form-lbl">ชื่อแสดงผล</label>
+            <input type="text" id="user-name" class="ui-input" placeholder="เช่น ผู้เรียนคนที่ 3" required>
+          </div>
+        </div>
+
+        <div class="two-col-horiz">
+          <div class="form-item">
+            <label class="form-lbl">ชื่อผู้ใช้ (Username)</label>
+            <input type="text" id="user-username" class="ui-input" placeholder="เช่น student03" required>
+          </div>
+          <div class="form-item">
+            <label class="form-lbl">รหัสผ่าน (Password)</label>
+            <input type="text" id="user-password" class="ui-input" placeholder="กำหนดรหัสผ่าน" required>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:10px;">
+          <button type="button" class="ui-btn ui-btn-glass" data-close-modal="modal-user">ยกเลิก</button>
+          <button type="submit" class="ui-btn ui-btn-primary">บันทึกบัญชีขึ้นคลาวด์</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Assignment Modal -->
+  <div id="modal-assignment" class="dialog-overlay hidden">
+    <div class="dialog-box glass-box" style="max-width:680px;">
+      <div class="dialog-head">
+        <h3 id="modal-assignment-heading" style="font-size:18px; font-weight:800;">เพิ่ม / แก้ไขโจทย์งาน</h3>
+        <button type="button" class="dialog-close" data-close-modal="modal-assignment">✕</button>
+      </div>
+
+      <form id="assignment-form">
+        <input type="hidden" id="assignment-edit-id">
+
+        <div class="form-item">
+          <label class="form-lbl">ชื่องาน / หัวข้องาน</label>
+          <input type="text" id="assignment-title" class="ui-input" required>
+        </div>
+
+        <div class="form-item">
+          <label class="form-lbl">รายละเอียดคำสั่งงาน</label>
+          <textarea id="assignment-desc" class="ui-input" required></textarea>
+        </div>
+
+        <div class="two-col-horiz">
+          <div class="form-item">
+            <label class="form-lbl">วันที่สั่ง</label>
+            <input type="text" id="assignment-date" class="ui-input" placeholder="28/11/69" required>
+          </div>
+          <div class="form-item">
+            <label class="form-lbl">กำหนดส่ง (วันและเวลา)</label>
+            <input type="datetime-local" id="assignment-deadline" class="ui-input" required>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-lbl">กติกา / สถานะเมื่อส่งช้า</label>
+          <input type="text" id="assignment-penalty" class="ui-input" value="หากส่งหลังเวลา 18:00 น. ของวันที่ 29/11/69 ระบบคำนวณและติดสถานะอัตโนมัติว่าส่งช้า (โดนทำโทษ x2)" required>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="ui-btn ui-btn-glass" data-close-modal="modal-assignment">ยกเลิก</button>
+          <button type="submit" class="ui-btn ui-btn-primary">บันทึกโจทย์งานขึ้นคลาวด์</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: Image Lightbox -->
+  <div id="modal-lightbox" class="dialog-overlay hidden" data-close-modal="modal-lightbox">
+    <div style="max-width:94vw; max-height:94vh; text-align:center;" id="lightbox-inner">
+      <img id="lightbox-img" style="max-width:100%; max-height:84vh; border-radius:16px; border:2px solid rgba(255,255,255,0.85); box-shadow:var(--shadow-modal);" alt="ภาพขยาย">
+      <div style="margin-top:12px;">
+        <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-close-modal="modal-lightbox">ปิดหน้าต่างขยาย</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Apple Safari & Mobile Add to Home Screen Guide -->
+  <div id="modal-install-guide" class="dialog-overlay hidden">
+    <div class="dialog-box glass-box" style="max-width:720px;">
+      <div class="dialog-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img id="install-guide-icon-preview" style="width:42px; height:42px; border-radius:11px; box-shadow:0 4px 12px rgba(37,99,235,0.28);" alt="ไอคอนแอป">
+          <div>
+            <h3 style="font-size:18px; font-weight:800;">📲 เพิ่ม "ระบบส่งงาน" ลงในหน้าจอโฮม</h3>
+            <div style="font-size:12.5px; color:var(--text-muted);">เปิดใช้งานแบบแอปเต็มหน้าจอ (ไม่มีแถบ URL ของ Safari)</div>
+          </div>
+        </div>
+        <button type="button" class="dialog-close" data-close-modal="modal-install-guide">✕</button>
+      </div>
+
+      <div id="native-install-prompt-box" class="hidden" style="margin-bottom:14px; padding:12px 14px; border-radius:14px; background:var(--accent-soft); border:1px solid rgba(37,99,235,0.28); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="font-size:13.5px; font-weight:700; color:var(--accent);">อุปกรณ์นี้รองรับการติดตั้งเป็นแอปได้ทันที</div>
+        <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" id="btn-trigger-native-install">ติดตั้งเป็นแอปทันที</button>
+      </div>
+
+      <div class="two-col-horiz">
+        <div style="padding:16px; border-radius:16px; background:var(--glass-muted); border:1px solid var(--glass-border);">
+          <div style="font-weight:800; font-size:15px; color:var(--accent); margin-bottom:10px;">🍎 สำหรับ iPhone / iPad (Safari)</div>
+          <ol style="padding-left:18px; font-size:13.5px; color:var(--text-secondary); display:flex; flex-direction:column; gap:8px;">
+            <li>เปิดเว็บไซต์นี้ในเบราว์เซอร์ <strong>Safari</strong></li>
+            <li>แตะปุ่ม <strong>"แชร์" (Share)</strong> ไอคอนสี่เหลี่ยมมีลูกศรชี้ขึ้น ⬆️ ที่แถบด้านล่าง (หรือมุมขวาบนบน iPad)</li>
+            <li>เลื่อนรายการลงมาแล้วแตะ <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong></li>
+            <li>แตะ <strong>"เพิ่ม" (Add)</strong> มุมขวาบน — ไอคอนแอป <strong>"ระบบส่งงาน"</strong> จะไปอยู่ที่หน้าจอโฮมทันที</li>
+          </ol>
+        </div>
+
+        <div style="padding:16px; border-radius:16px; background:var(--glass-muted); border:1px solid var(--glass-border);">
+          <div style="font-weight:800; font-size:15px; color:var(--success); margin-bottom:10px;">🤖 สำหรับ Android / คอมพิวเตอร์ (Chrome)</div>
+          <ol style="padding-left:18px; font-size:13.5px; color:var(--text-secondary); display:flex; flex-direction:column; gap:8px;">
+            <li>เปิดเว็บไซต์นี้ในเบราว์เซอร์ <strong>Chrome</strong> หรือ <strong>Edge</strong></li>
+            <li>แตะปุ่มเมนู <strong>จุด 3 จุด (⋮)</strong> มุมขวาบน</li>
+            <li>เลือก <strong>"เพิ่มลงในหน้าจอหลัก" (Add to Home screen)</strong> หรือ <strong>"ติดตั้งแอป" (Install app)</strong></li>
+            <li>กดยืนยัน — เว็บจะเปิดขึ้นเป็นแอปเต็มหน้าจอทันที</li>
+          </ol>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; padding:10px 14px; border-radius:12px; background:var(--warning-soft); border:1px solid rgba(217,119,6,0.25); font-size:12.5px; color:var(--warning);">
+        💡 <strong>หมายเหตุสำหรับ Safari:</strong> หากเปิดลิงก์จากในแชท LINE หรือ Messenger กรุณากด <strong>"เปิดด้วย Safari"</strong> ก่อนจึงจะเห็นปุ่ม "เพิ่มไปยังหน้าจอโฮม" ครับ
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+        <button type="button" class="ui-btn ui-btn-primary" data-close-modal="modal-install-guide">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE REAL-TIME CLOUD SYNC MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, getDocFromServer, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const STORAGE_THEME = 'cap_theme_v3';
+
+    const DEFAULT_USERS = [
+      { id: 'Admin', username: 'Admin', password: 'AM2026', name: 'ผู้ดูแลเว็บไซต์ (Admin)', role: 'admin' },
+      { id: 'teacher', username: 'teacher', password: '1234', name: 'คุณครูผู้สอน', role: 'teacher' },
+      { id: 'student01', username: 'student01', password: '1111', name: 'ผู้เรียนคนที่ 1', role: 'student' },
+      { id: 'student02', username: 'student02', password: '2222', name: 'ผู้เรียนคนที่ 2', role: 'student' }
+    ];
+
+    const DEFAULT_ASSIGNMENTS = [
+      {
+        id: 'assign_1',
+        title: 'สร้างการ์ตูน AI แนวอบอุ่น / ดราม่า โดยใช้พรอมต์คำสั่งทำให้คลิปวิดีโอสวยขึ้นตามที่เรียน',
+        description: 'สร้างการ์ตูน AI แนวอบอุ่นหรือดราม่า โดยใช้พรอมต์คำสั่งทำให้คลิปวิดีโอสวยขึ้นตามที่เรียน พร้อมแนบรูปแคปหน้าจอยืนยันการใช้คำสั่งจริงและส่งวิดีโอผลงาน',
+        assignedDate: '28/11/69',
+        deadlineISO: '2026-11-29T18:00:00+07:00',
+        deadlineText: 'ภายในวันที่ 29/11/69 ก่อนเวลา 18:00 น.',
+        penaltyRule: 'หากส่งหลังเวลา 18:00 น. ของวันที่ 29/11/69 ระบบคำนวณและติดสถานะอัตโนมัติว่าส่งช้า (โดนทำโทษ x2)',
+        mandatory: true
+      }
+    ];
+
+    // In-memory state synced live with Firebase Firestore
+    let users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+    let assignments = JSON.parse(JSON.stringify(DEFAULT_ASSIGNMENTS));
+    let submissions = [];
+    let activeUser = null;
+    let currentTabKey = '';
+    let teacherFilter = 'all';
+    let revealedIds = {};
+
+    let draftImgData = '';
+    let draftVidName = '';
+    let draftVidUrl = '';
+
+    // Firebase references
+    let db = null;
+    let auth = null;
+    let cloudReady = false;
+    let cloudInitPromise = null;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+    function setCloudStatus(isOnline, msg) {
+      const loginPill = document.getElementById('login-cloud-badge');
+      const loginText = document.getElementById('login-cloud-text');
+      const headerPill = document.getElementById('header-cloud-badge');
+      const headerText = document.getElementById('header-cloud-text');
+
+      if (loginPill && loginText) {
+        loginPill.classList.toggle('syncing', !isOnline);
+        loginText.textContent = msg;
+      }
+      if (headerPill && headerText) {
+        headerPill.classList.toggle('syncing', !isOnline);
+        headerText.textContent = msg;
+      }
+    }
+
+    function getDocRef(docName) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'portal_data', docName);
+    }
+
+    async function fetchServerDoc(ref) {
+      try {
+        return await getDocFromServer(ref);
+      } catch (err) {
+        return await getDoc(ref);
+      }
+    }
+
+    async function syncAllFromServer(silent = false) {
+      if (!db || !auth || !auth.currentUser) return;
+      try {
+        if (!silent) setCloudStatus(false, 'กำลังซิงค์ข้อมูลล่าสุด...');
+        const [uSnap, aSnap, sSnap] = await Promise.all([
+          fetchServerDoc(getDocRef('users')),
+          fetchServerDoc(getDocRef('assignments')),
+          fetchServerDoc(getDocRef('submissions'))
+        ]);
+
+        if (uSnap.exists() && Array.isArray(uSnap.data().items)) {
+          users = uSnap.data().items;
+        }
+        if (aSnap.exists() && Array.isArray(aSnap.data().items)) {
+          assignments = aSnap.data().items;
+        }
+        if (sSnap.exists() && Array.isArray(sSnap.data().items)) {
+          submissions = sSnap.data().items;
+        }
+
+        if (activeUser) {
+          const updatedMe = users.find(u => u.id === activeUser.id);
+          if (updatedMe) {
+            activeUser = updatedMe;
+            document.getElementById('header-user-name').textContent = activeUser.name;
+          }
+          renderActiveRoleView();
+        }
+        setCloudStatus(true, 'เชื่อมต่อคลาวด์ออนไลน์แล้ว - ข้อมูลตรงกันทุกเครื่อง');
+      } catch (err) {
+        console.error('Server sync warning:', err);
+        setCloudStatus(false, 'กำลังเชื่อมต่อคลาวด์ใหม่...');
+      }
+    }
+
+    async function persistDocToCloud(docName, itemsArray) {
+      if (!cloudInitPromise) initCloud();
+      await cloudInitPromise;
+      if (!db || !auth || !auth.currentUser) {
+        showToast('ไม่สามารถเชื่อมต่อฐานข้อมูลคลาวด์ได้ กรุณาลองใหม่', 'error');
+        return false;
+      }
+      setCloudStatus(false, 'กำลังบันทึกขึ้นคลาวด์...');
+      try {
+        await setDoc(getDocRef(docName), {
+          items: itemsArray,
+          updatedAt: new Date().toISOString()
+        });
+        setCloudStatus(true, 'เชื่อมต่อคลาวด์ออนไลน์แล้ว - ข้อมูลตรงกันทุกเครื่อง');
+        return true;
+      } catch (err) {
+        console.error('Cloud write error:', err);
+        setCloudStatus(false, 'บันทึกไม่สำเร็จ กรุณาลองใหม่');
+        showToast('บันทึกข้อมูลขึ้นคลาวด์ไม่สำเร็จ (ไฟล์อาจใหญ่เกินไป)', 'error');
+        return false;
+      }
+    }
+
+    function initCloud() {
+      if (cloudInitPromise) return cloudInitPromise;
+      cloudInitPromise = (async () => {
+        try {
+          if (typeof __firebase_config === 'undefined') {
+            setCloudStatus(false, 'ไม่พบการตั้งค่าคลาวด์');
+            return;
+          }
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          if (!auth.currentUser) return;
+
+          // Seed initial docs if cloud is completely empty on first launch
+          const [uSnap, aSnap, sSnap] = await Promise.all([
+            fetchServerDoc(getDocRef('users')),
+            fetchServerDoc(getDocRef('assignments')),
+            fetchServerDoc(getDocRef('submissions'))
+          ]);
+
+          if (!uSnap.exists() || !Array.isArray(uSnap.data().items) || uSnap.data().items.length === 0) {
+            await setDoc(getDocRef('users'), { items: DEFAULT_USERS, updatedAt: new Date().toISOString() });
+          } else {
+            users = uSnap.data().items;
+          }
+
+          if (!aSnap.exists() || !Array.isArray(aSnap.data().items) || aSnap.data().items.length === 0) {
+            await setDoc(getDocRef('assignments'), { items: DEFAULT_ASSIGNMENTS, updatedAt: new Date().toISOString() });
+          } else {
+            assignments = aSnap.data().items;
+          }
+
+          if (!sSnap.exists() || !Array.isArray(sSnap.data().items)) {
+            await setDoc(getDocRef('submissions'), { items: [], updatedAt: new Date().toISOString() });
+          } else {
+            submissions = sSnap.data().items;
+          }
+
+          // Attach real-time listeners across all devices
+          onSnapshot(getDocRef('users'), (snap) => {
+            if (snap.exists() && Array.isArray(snap.data().items)) {
+              users = snap.data().items;
+              if (activeUser) {
+                const freshSelf = users.find(u => u.id === activeUser.id);
+                if (freshSelf) {
+                  activeUser = freshSelf;
+                  document.getElementById('header-user-name').textContent = activeUser.name;
+                }
+                renderActiveRoleView();
+              }
+            }
+          }, (err) => console.error('users onSnapshot error:', err));
+
+          onSnapshot(getDocRef('assignments'), (snap) => {
+            if (snap.exists() && Array.isArray(snap.data().items)) {
+              assignments = snap.data().items;
+              if (activeUser) renderActiveRoleView();
+            }
+          }, (err) => console.error('assignments onSnapshot error:', err));
+
+          onSnapshot(getDocRef('submissions'), (snap) => {
+            if (snap.exists() && Array.isArray(snap.data().items)) {
+              submissions = snap.data().items;
+              if (activeUser) renderActiveRoleView();
+            }
+          }, (err) => console.error('submissions onSnapshot error:', err));
+
+          cloudReady = true;
+          setCloudStatus(true, 'เชื่อมต่อคลาวด์ออนไลน์แล้ว - ข้อมูลตรงกันทุกเครื่อง');
+        } catch (err) {
+          console.error('Firebase init error:', err);
+          setCloudStatus(false, 'เชื่อมต่อคลาวด์ไม่สำเร็จ');
+        }
+      })();
+      return cloudInitPromise;
+    }
+
+    // Start cloud sync in background immediately without blocking 0ms UI render
+    initCloud();
+
+    // Re-sync whenever tab/app comes back to foreground on iPhone/Safari or Desktop
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncAllFromServer(true);
+      }
+    });
+
+    // Theme handling
+    function setTheme(mode) {
+      const chosen = mode === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', chosen);
+      try { localStorage.setItem(STORAGE_THEME, chosen); } catch (e) {}
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', chosen === 'dark' ? '#070b14' : '#2563eb');
+      document.querySelectorAll('[data-theme-set]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-set') === chosen);
+      });
+    }
+    let savedTheme = 'light';
+    try { savedTheme = localStorage.getItem(STORAGE_THEME) || 'light'; } catch (e) {}
+    setTheme(savedTheme);
+
+    // Generate Crisp 180x180 PNG Apple Touch Icon & Web App Manifest for Safari / Mobile Home Screen
+    let deferredInstallPrompt = null;
+    function setupHomeScreenAppAssets() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, '#2563eb');
+        grad.addColorStop(1, '#4f46e5');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        const gloss = ctx.createLinearGradient(0, 0, 0, 95);
+        gloss.addColorStop(0, 'rgba(255,255,255,0.28)');
+        gloss.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gloss;
+        ctx.fillRect(0, 0, 180, 95);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.96)';
+        ctx.beginPath();
+        ctx.roundRect(40, 38, 100, 104, 20);
+        ctx.fill();
+
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 9;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(62, 72);
+        ctx.lineTo(118, 72);
+        ctx.moveTo(62, 94);
+        ctx.lineTo(100, 94);
+        ctx.stroke();
+
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.arc(124, 126, 25, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(114, 126);
+        ctx.lineTo(121, 133);
+        ctx.lineTo(135, 118);
+        ctx.stroke();
+
+        const pngIconUrl = canvas.toDataURL('image/png');
+        const appleLink = document.getElementById('apple-touch-icon-link');
+        const favLink = document.getElementById('favicon-link');
+        const guideIcon = document.getElementById('install-guide-icon-preview');
+        if (appleLink) appleLink.href = pngIconUrl;
+        if (favLink) favLink.href = pngIconUrl;
+        if (guideIcon) guideIcon.src = pngIconUrl;
+
+        const manifestObj = {
+          name: 'ระบบส่งงาน — Course Assignment Portal',
+          short_name: 'ระบบส่งงาน',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#eef3fb',
+          theme_color: '#2563eb',
+          icons: [
+            { src: pngIconUrl, sizes: '180x180', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('pwa-manifest-link');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+      } catch (err) {}
+
+      const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      if (isStandalone) {
+        document.querySelectorAll('[data-open-install-guide]').forEach(el => el.classList.add('hidden'));
+      }
+    }
+    setupHomeScreenAppAssets();
+
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const box = document.getElementById('native-install-prompt-box');
+      if (box) box.classList.remove('hidden');
+    });
+
+    const nativeInstallBtn = document.getElementById('btn-trigger-native-install');
+    if (nativeInstallBtn) {
+      nativeInstallBtn.addEventListener('click', async function() {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById('native-install-prompt-box').classList.add('hidden');
+        closeDialog('modal-install-guide');
+      });
+    }
+
+    function esc(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatThaiDT(dt) {
+      if (!(dt instanceof Date) || isNaN(dt)) return '-';
+      const d = String(dt.getDate()).padStart(2, '0');
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const y = String((dt.getFullYear() + 543) % 100).padStart(2, '0');
+      const hh = String(dt.getHours()).padStart(2, '0');
+      const mm = String(dt.getMinutes()).padStart(2, '0');
+      const ss = String(dt.getSeconds()).padStart(2, '0');
+      return `${d}/${m}/${y} เวลา ${hh}:${mm}:${ss} น.`;
+    }
+
+    function tickClock() {
+      const pill = document.getElementById('live-clock-pill');
+      if (pill) pill.textContent = `🕒 ${formatThaiDT(new Date())}`;
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast-item ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function openDialog(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+    function closeDialog(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    // Strict Cloud-Verified Login so password changes by Admin apply immediately across ALL devices
+    document.getElementById('login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const loginBtn = document.getElementById('btn-login-submit');
+      const uVal = document.getElementById('login-username').value.trim();
+      const pVal = document.getElementById('login-password').value.trim();
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'กำลังตรวจสอบรหัสผ่านกับคลาวด์...';
+
+      try {
+        await initCloud();
+        if (db && auth && auth.currentUser) {
+          const freshUsersSnap = await fetchServerDoc(getDocRef('users'));
+          if (freshUsersSnap.exists() && Array.isArray(freshUsersSnap.data().items)) {
+            users = freshUsersSnap.data().items;
+          }
+        }
+      } catch (err) {
+        console.error('Login server fetch fallback:', err);
+      }
+
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'เข้าสู่ระบบ';
+
+      const match = users.find(u => u.username.toLowerCase() === uVal.toLowerCase() && u.password === pVal);
+
+      if (!match) {
+        showToast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (กรุณาตรวจสอบรหัสล่าสุดจากผู้ดูแล)', 'error');
+        return;
+      }
+
+      activeUser = match;
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('login-theme-switcher').classList.add('hidden');
+      document.getElementById('workspace-view').classList.remove('hidden');
+
+      document.getElementById('header-user-name').textContent = activeUser.name;
+      const badge = document.getElementById('header-user-role');
+      if (activeUser.role === 'admin') {
+        badge.textContent = 'Admin';
+        badge.className = 'role-pill role-admin';
+        currentTabKey = 'admin-users';
+      } else if (activeUser.role === 'teacher') {
+        badge.textContent = 'คุณครูผู้สอน';
+        badge.className = 'role-pill role-teacher';
+        currentTabKey = 'teacher-grading';
+      } else {
+        badge.textContent = 'ผู้เรียน';
+        badge.className = 'role-pill role-student';
+        currentTabKey = 'student-tasks';
+      }
+
+      renderNavTabs();
+      renderActiveRoleView();
+      syncAllFromServer(true);
+      showToast(`เข้าสู่ระบบสำเร็จ ยินดีต้อนรับ ${activeUser.name}`, 'success');
+    });
+
+    function handleLogout() {
+      activeUser = null;
+      document.getElementById('workspace-view').classList.add('hidden');
+      document.getElementById('view-student').classList.add('hidden');
+      document.getElementById('view-teacher').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('login-theme-switcher').classList.remove('hidden');
+      document.getElementById('login-password').value = '';
+      showToast('ออกจากระบบแล้ว');
+    }
+
+    function renderNavTabs() {
+      const bar = document.getElementById('horiz-nav-tabs');
+      let tabs = [];
+      if (activeUser.role === 'student') {
+        tabs = [{ key: 'student-tasks', label: '📚 รายการงานและส่งงาน' }];
+      } else if (activeUser.role === 'teacher') {
+        tabs = [
+          { key: 'teacher-grading', label: '✅ ตรวจงานผู้เรียน' },
+          { key: 'teacher-assignments', label: '📌 จัดการโจทย์งาน' },
+          { key: 'teacher-students', label: '👥 รายชื่อผู้เรียนและรหัสผ่าน' }
+        ];
+      } else if (activeUser.role === 'admin') {
+        tabs = [
+          { key: 'admin-users', label: '🔐 รหัสผ่านและจัดการบัญชี' },
+          { key: 'admin-grading', label: '📝 รายการส่งงานและตรวจงาน' },
+          { key: 'admin-assignments', label: '📌 จัดการโจทย์งาน' }
+        ];
+      }
+      bar.innerHTML = tabs.map(t => `
+        <button type="button" class="horiz-nav-tab ${currentTabKey === t.key ? 'active' : ''}" data-nav-key="${t.key}">${t.label}</button>
+      `).join('');
+    }
+
+    function renderActiveRoleView() {
+      if (!activeUser) return;
+      document.getElementById('view-student').classList.add('hidden');
+      document.getElementById('view-teacher').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+
+      if (activeUser.role === 'student') {
+        document.getElementById('view-student').classList.remove('hidden');
+        renderStudentView();
+      } else if (activeUser.role === 'teacher') {
+        document.getElementById('view-teacher').classList.remove('hidden');
+        document.getElementById('teacher-panel-grading').classList.toggle('hidden', currentTabKey !== 'teacher-grading');
+        document.getElementById('teacher-panel-assignments').classList.toggle('hidden', currentTabKey !== 'teacher-assignments');
+        document.getElementById('teacher-panel-students').classList.toggle('hidden', currentTabKey !== 'teacher-students');
+        renderTeacherView();
+      } else if (activeUser.role === 'admin') {
+        document.getElementById('view-admin').classList.remove('hidden');
+        document.getElementById('admin-panel-users').classList.toggle('hidden', currentTabKey !== 'admin-users');
+        document.getElementById('admin-panel-grading').classList.toggle('hidden', currentTabKey !== 'admin-grading');
+        document.getElementById('admin-panel-assignments').classList.toggle('hidden', currentTabKey !== 'admin-assignments');
+        renderAdminView();
+      }
+    }
+
+    // Student View
+    function renderStudentView() {
+      const mine = submissions.filter(s => s.studentId === activeUser.id);
+      const onTime = mine.filter(s => !s.isLate && s.reviewStatus !== 'penalty_x2').length;
+      const late = mine.filter(s => s.isLate || s.reviewStatus === 'penalty_x2').length;
+      const pending = mine.filter(s => s.reviewStatus === 'pending').length;
+
+      document.getElementById('student-kpi-row').innerHTML = `
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">งานทั้งหมด</div><div class="kpi-val">${assignments.length} งาน</div></div><span style="font-size:22px;">📚</span></div>
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">ส่งงานแล้ว</div><div class="kpi-val" style="color:var(--accent);">${mine.length} ชิ้น</div></div><span style="font-size:22px;">📤</span></div>
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">ตรงเวลา / โดน x2</div><div class="kpi-val" style="color:var(--success);">${onTime} / <span style="color:var(--danger);">${late}</span></div></div><span style="font-size:22px;">⏱️</span></div>
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">รอตรวจ</div><div class="kpi-val" style="color:var(--warning);">${pending} ชิ้น</div></div><span style="font-size:22px;">✅</span></div>
+      `;
+
+      const wrap = document.getElementById('student-assignments-list');
+      wrap.innerHTML = assignments.map(task => {
+        const sub = mine.find(s => s.assignmentId === task.id);
+        const overdueNow = new Date() > new Date(task.deadlineISO);
+
+        let statusBadge = '';
+        if (sub) {
+          statusBadge = (sub.isLate || sub.reviewStatus === 'penalty_x2')
+            ? `<span class="status-tag tag-late">⚠️ ส่งช้า (โดนทำโทษ x2)</span>`
+            : `<span class="status-tag tag-ok">✅ ส่งตรงเวลา (ปกติ)</span>`;
+        } else {
+          statusBadge = overdueNow
+            ? `<span class="status-tag tag-late">🔥 เลยกำหนดส่ง (ส่งตอนนี้โดนทำโทษ x2)</span>`
+            : `<span class="status-tag tag-warn">⏳ ยังไม่ได้ส่ง</span>`;
+        }
+
+        let subDetail = '';
+        if (sub) {
+          const revMap = {
+            reviewed: `<span class="status-tag tag-ok">ตรวจแล้ว: ${esc(sub.score || 'ผ่าน')}</span>`,
+            penalty_x2: `<span class="status-tag tag-late">ส่งช้า (โดนทำโทษ x2)</span>`,
+            revision: `<span class="status-tag tag-warn">ให้แก้ไข</span>`,
+            pending: `<span class="status-tag tag-info">รอตรวจ</span>`
+          };
+          subDetail = `
+            <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--line-soft);">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                <strong>📄 งานที่คุณส่งแล้ว (บันทึกบนคลาวด์เรียบร้อย)</strong>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                  ${revMap[sub.reviewStatus] || revMap.pending}
+                  <span style="font-size:12px; color:var(--text-muted);">ส่งเมื่อ ${formatThaiDT(new Date(sub.submittedAt))}</span>
+                </div>
+              </div>
+              <div class="two-col-horiz">
+                <div>
+                  <div style="font-size:12px; color:var(--text-muted); margin-bottom:5px;">รูปแคปหน้าจอยืนยันการใช้คำสั่ง (คลิกขยาย):</div>
+                  ${sub.screenshotData ? `<img src="${sub.screenshotData}" class="proof-thumb" data-lightbox-src="${sub.screenshotData}" alt="รูปยืนยันคำสั่ง">` : '-'}
+                </div>
+                <div>
+                  <div style="font-size:12px; color:var(--text-muted); margin-bottom:5px;">วิดีโอผลงานและพรอมต์คำสั่งที่ใช้จริง:</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
+                    ${sub.videoUrl ? `<a href="${esc(sub.videoUrl)}" target="_blank" rel="noopener" class="ui-btn ui-btn-glass ui-btn-sm">▶ เปิดดูลิงก์วิดีโอผลงาน</a>` : ''}
+                    ${sub.videoFileName ? `<span class="status-tag tag-ok">🎬 ${esc(sub.videoFileName)}</span>` : ''}
+                  </div>
+                  <div class="prompt-display">${esc(sub.promptUsed)}</div>
+                  ${sub.note ? `<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">หมายเหตุ: ${esc(sub.note)}</div>` : ''}
+                </div>
+              </div>
+              ${sub.teacherFeedback ? `
+                <div style="margin-top:12px; padding:11px 14px; border-radius:12px; background:var(--glass-muted); border:1px solid var(--glass-border); font-size:13.5px;">
+                  <strong style="color:var(--accent);">💬 คอมเมนต์จากผู้สอน:</strong> ${esc(sub.teacherFeedback)}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="section-card glass-box">
+            <div class="assignment-horiz-layout">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px;">
+                  ${task.mandatory ? '<span class="status-tag tag-late">บังคับส่งทุกคน</span>' : ''}
+                  ${statusBadge}
+                  <span style="font-size:12.5px; color:var(--text-muted);">วันที่สั่ง: <strong>${esc(task.assignedDate)}</strong></span>
+                </div>
+                <h3 style="font-size:17.5px; font-weight:800;">${esc(task.title)}</h3>
+                <p style="font-size:13.5px; color:var(--text-secondary); margin-top:4px;">${esc(task.description)}</p>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="padding:10px 12px; border-radius:12px; background:var(--glass-muted); border:1px solid var(--line-soft);">
+                  <div style="font-size:11.5px; color:var(--text-muted);">📅 กำหนดส่ง</div>
+                  <div style="font-size:13px; font-weight:700;">${esc(task.deadlineText)}</div>
+                </div>
+                <div style="padding:10px 12px; border-radius:12px; background:var(--danger-soft); border:1px solid rgba(220,38,38,0.25);">
+                  <div style="font-size:12px; font-weight:700; color:var(--danger);">⚠️ ${esc(task.penaltyRule)}</div>
+                </div>
+              </div>
+
+              <div>
+                <button type="button" class="ui-btn ui-btn-primary" data-submit-task="${task.id}">
+                  ${sub ? '✏️ แก้ไข / ส่งงานใหม่' : '📤 ส่งงานนี้'}
+                </button>
+              </div>
+            </div>
+            ${subDetail}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSubmitModal(taskId) {
+      const task = assignments.find(t => t.id === taskId);
+      if (!task) return;
+      const existing = submissions.find(s => s.assignmentId === taskId && s.studentId === activeUser.id);
+      const lateNow = new Date() > new Date(task.deadlineISO);
+
+      document.getElementById('sub-assignment-id').value = taskId;
+      const banner = document.getElementById('submit-deadline-banner');
+      if (lateNow) {
+        banner.innerHTML = `<div class="status-tag tag-late" style="width:100%; padding:10px;">⚠️ เลยกำหนดส่ง (${esc(task.deadlineText)}) แล้ว หากส่งตอนนี้ระบบจะบันทึกสถานะว่า "ส่งช้า (โดนทำโทษ x2)"</div>`;
+      } else {
+        banner.innerHTML = `<div class="status-tag tag-ok" style="width:100%; padding:10px;">✅ อยู่ในกำหนดส่ง (${esc(task.deadlineText)}) สถานะ: ส่งตรงเวลา (ปกติ)</div>`;
+      }
+
+      if (existing) {
+        draftImgData = existing.screenshotData || '';
+        if (draftImgData) {
+          document.getElementById('sub-img-preview').src = draftImgData;
+          document.getElementById('sub-img-preview-box').classList.remove('hidden');
+        } else {
+          clearImgDraft();
+        }
+        document.getElementById('sub-vid-url').value = existing.videoUrl || '';
+        document.getElementById('sub-prompt').value = existing.promptUsed || '';
+        document.getElementById('sub-note').value = existing.note || '';
+        draftVidName = existing.videoFileName || '';
+        if (draftVidName && !existing.videoUrl) {
+          switchVidMode('file');
+          document.getElementById('sub-vid-filename').textContent = `ไฟล์ที่เคยแนบ: ${draftVidName}`;
+          document.getElementById('sub-vid-preview-box').classList.remove('hidden');
+        } else {
+          switchVidMode('url');
+        }
+        switchImgMode('file');
+      } else {
+        document.getElementById('submit-work-form').reset();
+        clearImgDraft();
+        draftVidName = '';
+        document.getElementById('sub-vid-preview-box').classList.add('hidden');
+        switchImgMode('file');
+        switchVidMode('url');
+      }
+
+      openDialog('modal-submit');
+    }
+
+    function switchImgMode(m) {
+      document.getElementById('btn-img-mode-file').classList.toggle('active', m === 'file');
+      document.getElementById('btn-img-mode-url').classList.toggle('active', m === 'url');
+      document.getElementById('panel-img-file').classList.toggle('hidden', m !== 'file');
+      document.getElementById('panel-img-url').classList.toggle('hidden', m !== 'url');
+    }
+
+    function clearImgDraft() {
+      draftImgData = '';
+      document.getElementById('sub-img-file').value = '';
+      document.getElementById('sub-img-url').value = '';
+      document.getElementById('sub-img-preview').src = '';
+      document.getElementById('sub-img-preview-box').classList.add('hidden');
+    }
+
+    function switchVidMode(m) {
+      document.getElementById('btn-vid-mode-url').classList.toggle('active', m === 'url');
+      document.getElementById('btn-vid-mode-file').classList.toggle('active', m === 'file');
+      document.getElementById('panel-vid-url').classList.toggle('hidden', m !== 'url');
+      document.getElementById('panel-vid-file').classList.toggle('hidden', m !== 'file');
+    }
+
+    // Auto-compress image to stay comfortably under 200KB for fast cross-device cloud sync
+    document.getElementById('sub-img-file').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 760;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+          let quality = 0.68;
+          let dataUrl = canvas.toDataURL('image/jpeg', quality);
+          while (dataUrl.length > 250000 && quality > 0.3) {
+            quality -= 0.1;
+            dataUrl = canvas.toDataURL('image/jpeg', quality);
+          }
+
+          draftImgData = dataUrl;
+          document.getElementById('sub-img-preview').src = draftImgData;
+          document.getElementById('sub-img-preview-box').classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btn-preview-img-url').addEventListener('click', function() {
+      const u = document.getElementById('sub-img-url').value.trim();
+      if (!u) {
+        showToast('กรุณาวางลิงก์รูปภาพก่อน', 'error');
+        return;
+      }
+      draftImgData = u;
+      document.getElementById('sub-img-preview').src = draftImgData;
+      document.getElementById('sub-img-preview-box').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-clear-img').addEventListener('click', clearImgDraft);
+
+    document.getElementById('sub-vid-file').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      draftVidName = file.name;
+      if (draftVidUrl) URL.revokeObjectURL(draftVidUrl);
+      draftVidUrl = URL.createObjectURL(file);
+      document.getElementById('sub-vid-player').src = draftVidUrl;
+      document.getElementById('sub-vid-filename').textContent = `ไฟล์วิดีโอ: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      document.getElementById('sub-vid-preview-box').classList.remove('hidden');
+    });
+
+    document.getElementById('submit-work-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const urlInputVal = document.getElementById('sub-img-url').value.trim();
+      if (!draftImgData && urlInputVal) draftImgData = urlInputVal;
+
+      if (!draftImgData) {
+        showToast('กรุณาแนบรูปภาพแคปหน้าจอยืนยันการใช้คำสั่ง (บังคับ)', 'error');
+        return;
+      }
+      const vidUrl = document.getElementById('sub-vid-url').value.trim();
+      if (!vidUrl && !draftVidName) {
+        showToast('กรุณาแนบไฟล์วิดีโอหรือวางลิงก์วิดีโอผลงาน', 'error');
+        return;
+      }
+
+      const saveBtn = document.getElementById('btn-submit-work-save');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'กำลังส่งงานขึ้นคลาวด์...';
+
+      await syncAllFromServer(true);
+
+      const taskId = document.getElementById('sub-assignment-id').value;
+      const task = assignments.find(t => t.id === taskId);
+      const now = new Date();
+      const isLate = now > new Date(task.deadlineISO);
+      const subId = `${taskId}_${activeUser.id}`;
+
+      const entry = {
+        id: subId,
+        assignmentId: taskId,
+        assignmentTitle: task.title,
+        studentId: activeUser.id,
+        studentUsername: activeUser.username,
+        studentName: activeUser.name,
+        screenshotData: draftImgData,
+        videoUrl: vidUrl,
+        videoFileName: draftVidName,
+        promptUsed: document.getElementById('sub-prompt').value.trim(),
+        note: document.getElementById('sub-note').value.trim(),
+        submittedAt: now.toISOString(),
+        isLate: isLate,
+        reviewStatus: isLate ? 'penalty_x2' : 'pending',
+        score: '',
+        teacherFeedback: ''
+      };
+
+      const nextSubmissions = submissions.slice();
+      const idx = nextSubmissions.findIndex(s => s.id === subId);
+      if (idx >= 0) nextSubmissions[idx] = entry;
+      else nextSubmissions.push(entry);
+
+      const ok = await persistDocToCloud('submissions', nextSubmissions);
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'ยืนยันการส่งงาน';
+
+      if (ok) {
+        submissions = nextSubmissions;
+        closeDialog('modal-submit');
+        renderStudentView();
+        showToast(isLate ? 'ส่งงานแล้ว — ระบบบันทึกสถานะว่า "ส่งช้า (โดนทำโทษ x2)"' : 'ส่งงานขึ้นคลาวด์เรียบร้อยแล้ว (ส่งตรงเวลา)', isLate ? 'warning' : 'success');
+      }
+    });
+
+    // Teacher & Admin Submission Grading
+    function renderGradingList(items, containerId) {
+      const wrap = document.getElementById(containerId);
+      if (!items.length) {
+        wrap.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted);">ยังไม่มีรายการส่งงานในหมวดหมู่นี้</div>`;
+        return;
+      }
+      wrap.innerHTML = items.map(sub => {
+        const lateFlag = sub.isLate || sub.reviewStatus === 'penalty_x2';
+        const timeTag = lateFlag
+          ? `<span class="status-tag tag-late">⚠️ ส่งช้า (โดนทำโทษ x2)</span>`
+          : `<span class="status-tag tag-ok">✅ ส่งตรงเวลา (ปกติ)</span>`;
+        const revTag = sub.reviewStatus === 'reviewed'
+          ? `<span class="status-tag tag-ok">ตรวจแล้ว (${esc(sub.score || 'ผ่าน')})</span>`
+          : sub.reviewStatus === 'revision'
+          ? `<span class="status-tag tag-warn">ให้แก้ไข</span>`
+          : `<span class="status-tag tag-info">รอตรวจ</span>`;
+
+        return `
+          <div style="border:1px solid var(--glass-border); background:var(--glass-muted); border-radius:16px; padding:18px; margin-bottom:14px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+              <div>
+                <div style="font-size:12px; color:var(--accent); font-weight:700;">${esc(sub.assignmentTitle)}</div>
+                <strong style="font-size:16px;">${esc(sub.studentName)}</strong>
+                <span style="font-size:12.5px; color:var(--text-muted);"> (${esc(sub.studentUsername)}) • ส่งเมื่อ ${formatThaiDT(new Date(sub.submittedAt))}</span>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                ${timeTag}
+                ${revTag}
+                <button type="button" class="ui-btn ui-btn-success ui-btn-sm" data-grade-sub="${sub.id}">✅ ตรวจงาน / ให้คะแนน</button>
+              </div>
+            </div>
+
+            <div class="two-col-horiz">
+              <div>
+                <div style="font-size:12px; color:var(--text-muted); margin-bottom:5px;">รูปแคปหน้าจอยืนยันการใช้คำสั่ง (คลิกขยาย):</div>
+                ${sub.screenshotData ? `<img src="${sub.screenshotData}" class="proof-thumb" data-lightbox-src="${sub.screenshotData}" alt="หลักฐานพรอมต์">` : '<span style="color:var(--danger);">ไม่มีรูปภาพ</span>'}
+              </div>
+              <div>
+                <div style="font-size:12px; color:var(--text-muted); margin-bottom:5px;">วิดีโอผลงานและพรอมต์คำสั่งที่ใช้จริง:</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
+                  ${sub.videoUrl ? `<a href="${esc(sub.videoUrl)}" target="_blank" rel="noopener" class="ui-btn ui-btn-primary ui-btn-sm">▶ เปิดดูลิงก์วิดีโอผลงาน</a>` : ''}
+                  ${sub.videoFileName ? `<span class="status-tag tag-ok">🎬 ${esc(sub.videoFileName)}</span>` : ''}
+                </div>
+                <div class="prompt-display">${esc(sub.promptUsed)}</div>
+                ${sub.note ? `<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">หมายเหตุ: ${esc(sub.note)}</div>` : ''}
+              </div>
+            </div>
+
+            ${sub.teacherFeedback ? `
+              <div style="margin-top:12px; padding:10px 13px; border-radius:12px; background:var(--glass-elevated); border:1px solid var(--glass-border); font-size:13.5px;">
+                <strong>คอมเมนต์:</strong> ${esc(sub.teacherFeedback)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTeacherView() {
+      const onTime = submissions.filter(s => !s.isLate && s.reviewStatus !== 'penalty_x2').length;
+      const late = submissions.filter(s => s.isLate || s.reviewStatus === 'penalty_x2').length;
+      const pending = submissions.filter(s => s.reviewStatus === 'pending').length;
+
+      document.getElementById('teacher-kpi-row').innerHTML = `
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">งานทั้งหมด</div><div class="kpi-val">${assignments.length} งาน</div></div><span style="font-size:22px;">📚</span></div>
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">ส่งแล้ว</div><div class="kpi-val" style="color:var(--accent);">${submissions.length} ชิ้น</div></div><span style="font-size:22px;">📤</span></div>
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">ตรงเวลา / โดน x2</div><div class="kpi-val" style="color:var(--success);">${onTime} / <span style="color:var(--danger);">${late}</span></div></div><span style="font-size:22px;">⏱️</span></div>
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">รอตรวจ</div><div class="kpi-val" style="color:var(--warning);">${pending} ชิ้น</div></div><span style="font-size:22px;">✅</span></div>
+      `;
+
+      const sel = document.getElementById('teacher-task-select');
+      const prevVal = sel.value || 'all';
+      sel.innerHTML = `<option value="all">ทุกงาน</option>` +
+        assignments.map(t => `<option value="${t.id}">${esc(t.title.slice(0, 42))}...</option>`).join('');
+      sel.value = prevVal;
+
+      const q = (document.getElementById('teacher-search-input').value || '').trim().toLowerCase();
+      let list = submissions.slice();
+      if (prevVal !== 'all') list = list.filter(s => s.assignmentId === prevVal);
+      if (teacherFilter === 'pending') list = list.filter(s => s.reviewStatus === 'pending');
+      if (teacherFilter === 'reviewed') list = list.filter(s => s.reviewStatus === 'reviewed');
+      if (teacherFilter === 'late') list = list.filter(s => s.isLate || s.reviewStatus === 'penalty_x2');
+      if (q) {
+        list = list.filter(s =>
+          (s.studentName || '').toLowerCase().includes(q) ||
+          (s.studentUsername || '').toLowerCase().includes(q) ||
+          (s.promptUsed || '').toLowerCase().includes(q)
+        );
+      }
+
+      renderGradingList(list, 'teacher-submissions-list');
+      renderAssignmentsCards('teacher-assignments-list');
+
+      const students = users.filter(u => u.role === 'student');
+      document.getElementById('teacher-students-tbody').innerHTML = students.map(st => {
+        const sub = submissions.find(s => s.studentId === st.id && s.assignmentId === 'assign_1');
+        let stTag = '<span class="status-tag tag-warn">ยังไม่ส่ง</span>';
+        if (sub) {
+          stTag = sub.isLate
+            ? '<span class="status-tag tag-late">ส่งช้า (โดนทำโทษ x2)</span>'
+            : '<span class="status-tag tag-ok">ส่งตรงเวลา (ปกติ)</span>';
+        }
+        return `
+          <tr>
+            <td><strong>${esc(st.name)}</strong></td>
+            <td><code class="code-chip">${esc(st.username)}</code></td>
+            <td><code class="code-chip" style="color:var(--accent); font-weight:700;">${esc(st.password)}</code></td>
+            <td>${stTag}</td>
+            <td>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" data-copy-user="${st.id}">📋 คัดลอกรหัส</button>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-edit-student="${st.id}">🔑 เปลี่ยนรหัสผ่าน</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAdminView() {
+      const onTime = submissions.filter(s => !s.isLate && s.reviewStatus !== 'penalty_x2').length;
+      const late = submissions.filter(s => s.isLate || s.reviewStatus === 'penalty_x2').length;
+      const pending = submissions.filter(s => s.reviewStatus === 'pending').length;
+
+      document.getElementById('admin-kpi-row').innerHTML = `
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">บัญชีทั้งหมด</div><div class="kpi-val">${users.length} บัญชี</div></div><span style="font-size:22px;">👥</span></div>
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">ส่งแล้ว</div><div class="kpi-val" style="color:var(--accent);">${submissions.length} ชิ้น</div></div><span style="font-size:22px;">📤</span></div>
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">ตรงเวลา / โดน x2</div><div class="kpi-val" style="color:var(--success);">${onTime} / <span style="color:var(--danger);">${late}</span></div></div><span style="font-size:22px;">⏱️</span></div>
+        <div class="kpi-tile glass-box"><div><div class="kpi-label">รอตรวจ</div><div class="kpi-val" style="color:var(--warning);">${pending} ชิ้น</div></div><span style="font-size:22px;">✅</span></div>
+      `;
+
+      const q = (document.getElementById('admin-user-search').value || '').trim().toLowerCase();
+      const rf = document.getElementById('admin-role-filter').value || 'all';
+      let list = users.slice();
+      if (rf !== 'all') list = list.filter(u => u.role === rf);
+      if (q) {
+        list = list.filter(u =>
+          (u.name || '').toLowerCase().includes(q) ||
+          (u.username || '').toLowerCase().includes(q)
+        );
+      }
+
+      document.getElementById('admin-users-tbody').innerHTML = list.map(u => {
+        const rBadge = u.role === 'admin'
+          ? '<span class="role-pill role-admin">Admin</span>'
+          : u.role === 'teacher'
+          ? '<span class="role-pill role-teacher">คุณครู</span>'
+          : '<span class="role-pill role-student">ผู้เรียน</span>';
+
+        const isShown = !!revealedIds[u.id];
+        return `
+          <tr>
+            <td>${rBadge}</td>
+            <td><strong>${esc(u.name)}</strong></td>
+            <td><code class="code-chip">${esc(u.username)}</code></td>
+            <td>
+              <div style="display:inline-flex; align-items:center; gap:6px;">
+                <code class="code-chip" style="color:var(--warning); font-weight:700;">${isShown ? esc(u.password) : '••••••••'}</code>
+                <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" data-toggle-reveal="${u.id}">${isShown ? '🙈 ซ่อน' : '👁️ ดู'}</button>
+              </div>
+            </td>
+            <td>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" data-copy-user="${u.id}">📋 คัดลอกรหัส</button>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-edit-user="${u.id}">✏️ แก้ไข / เปลี่ยนรหัส</button>
+                ${u.username !== 'Admin' ? `<button type="button" class="ui-btn ui-btn-danger ui-btn-sm" data-delete-user="${u.id}">ลบ</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      renderGradingList(submissions, 'admin-submissions-list');
+      renderAssignmentsCards('admin-assignments-list');
+    }
+
+    function renderAssignmentsCards(targetId) {
+      const wrap = document.getElementById(targetId);
+      wrap.innerHTML = assignments.map(t => `
+        <div style="border:1px solid var(--glass-border); background:var(--glass-muted); border-radius:16px; padding:16px; margin-bottom:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+          <div style="flex:1; min-width:260px;">
+            <strong style="font-size:16px;">${esc(t.title)}</strong>
+            <p style="font-size:13.5px; color:var(--text-secondary); margin-top:4px; margin-bottom:6px;">${esc(t.description)}</p>
+            <div style="font-size:12.5px; display:flex; flex-wrap:wrap; gap:14px;">
+              <span>วันที่สั่ง: <strong>${esc(t.assignedDate)}</strong></span>
+              <span>กำหนดส่ง: <strong>${esc(t.deadlineText)}</strong></span>
+              <span style="color:var(--danger);">กติกา: <strong>${esc(t.penaltyRule)}</strong></span>
+            </div>
+          </div>
+          <button type="button" class="ui-btn ui-btn-glass ui-btn-sm" data-open-assignment="${t.id}">✏️ แก้ไขโจทย์ / กำหนดส่ง</button>
+        </div>
+      `).join('');
+    }
+
+    // Forms: Grade, User, Assignment
+    function openGradeModal(subId) {
+      const sub = submissions.find(s => s.id === subId);
+      if (!sub) return;
+      document.getElementById('grade-sub-id').value = sub.id;
+      document.getElementById('grade-meta-box').innerHTML = `
+        <div style="padding:12px; border-radius:12px; background:var(--glass-muted); border:1px solid var(--line-soft); font-size:13.5px;">
+          ผู้เรียน: <strong>${esc(sub.studentName)}</strong> (${esc(sub.studentUsername)})<br>
+          สถานะเวลาส่ง: ${sub.isLate ? '<strong style="color:var(--danger);">ส่งช้า (โดนทำโทษ x2)</strong>' : '<strong style="color:var(--success);">ส่งตรงเวลา (ปกติ)</strong>'}
+        </div>
+      `;
+      document.getElementById('grade-status').value = sub.reviewStatus || 'reviewed';
+      document.getElementById('grade-score').value = sub.score || '';
+      document.getElementById('grade-feedback').value = sub.teacherFeedback || '';
+      openDialog('modal-grade');
+    }
+
+    document.getElementById('grade-work-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const subId = document.getElementById('grade-sub-id').value;
+      await syncAllFromServer(true);
+
+      const nextSubs = submissions.slice();
+      const idx = nextSubs.findIndex(s => s.id === subId);
+      if (idx < 0) return;
+
+      nextSubs[idx] = {
+        ...nextSubs[idx],
+        reviewStatus: document.getElementById('grade-status').value,
+        score: document.getElementById('grade-score').value.trim(),
+        teacherFeedback: document.getElementById('grade-feedback').value.trim()
+      };
+
+      const ok = await persistDocToCloud('submissions', nextSubs);
+      if (ok) {
+        submissions = nextSubs;
+        closeDialog('modal-grade');
+        renderActiveRoleView();
+        showToast('บันทึกผลการตรวจงานขึ้นคลาวด์เรียบร้อยแล้ว', 'success');
+      }
+    });
+
+    function openUserModal(userId, presetRole) {
+      const roleGroup = document.getElementById('user-role-group');
+      if (userId) {
+        const u = users.find(x => x.id === userId);
+        if (!u) return;
+        document.getElementById('modal-user-heading').textContent = 'แก้ไขบัญชีและรหัสผ่าน';
+        document.getElementById('user-edit-id').value = u.id;
+        document.getElementById('user-role').value = u.role;
+        document.getElementById('user-name').value = u.name;
+        document.getElementById('user-username').value = u.username;
+        document.getElementById('user-password').value = u.password;
+        roleGroup.classList.toggle('hidden', activeUser && activeUser.role === 'teacher');
+      } else {
+        document.getElementById('modal-user-heading').textContent = presetRole === 'student' ? 'เพิ่มบัญชีผู้เรียนใหม่' : 'เพิ่มบัญชีผู้ใช้งานใหม่';
+        document.getElementById('user-account-form').reset();
+        document.getElementById('user-edit-id').value = '';
+        document.getElementById('user-role').value = presetRole || 'student';
+        roleGroup.classList.toggle('hidden', activeUser && activeUser.role === 'teacher');
+      }
+      openDialog('modal-user');
+    }
+
+    document.getElementById('user-account-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('user-edit-id').value;
+      const role = (activeUser && activeUser.role === 'teacher') ? 'student' : document.getElementById('user-role').value;
+      const name = document.getElementById('user-name').value.trim();
+      const username = document.getElementById('user-username').value.trim();
+      const password = document.getElementById('user-password').value.trim();
+
+      await syncAllFromServer(true);
+
+      const dup = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.id !== id);
+      if (dup) {
+        showToast(`ชื่อผู้ใช้ "${username}" มีในระบบแล้ว`, 'error');
+        return;
+      }
+
+      const nextUsers = users.slice();
+      if (id) {
+        const idx = nextUsers.findIndex(u => u.id === id);
+        if (idx >= 0) nextUsers[idx] = { ...nextUsers[idx], role, name, username, password };
+      } else {
+        nextUsers.push({ id: username, role, name, username, password });
+      }
+
+      const ok = await persistDocToCloud('users', nextUsers);
+      if (ok) {
+        users = nextUsers;
+        closeDialog('modal-user');
+        renderActiveRoleView();
+        showToast(id ? `เปลี่ยนรหัสผ่านของ "${name}" บนคลาวด์แล้ว ทุกเครื่องใช้รหัสใหม่ได้ทันที` : `เพิ่มบัญชี "${name}" ขึ้นคลาวด์สำเร็จ`, 'success');
+      }
+    });
+
+    function openAssignmentModal(taskId) {
+      if (taskId) {
+        const t = assignments.find(x => x.id === taskId);
+        if (!t) return;
+        document.getElementById('modal-assignment-heading').textContent = 'แก้ไขโจทย์งานและกำหนดส่ง';
+        document.getElementById('assignment-edit-id').value = t.id;
+        document.getElementById('assignment-title').value = t.title;
+        document.getElementById('assignment-desc').value = t.description;
+        document.getElementById('assignment-date').value = t.assignedDate;
+        const d = new Date(t.deadlineISO);
+        const p = n => String(n).padStart(2, '0');
+        document.getElementById('assignment-deadline').value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+        document.getElementById('assignment-penalty').value = t.penaltyRule;
+      } else {
+        document.getElementById('modal-assignment-heading').textContent = 'เพิ่มโจทย์งานใหม่';
+        document.getElementById('assignment-form').reset();
+        document.getElementById('assignment-edit-id').value = '';
+      }
+      openDialog('modal-assignment');
+    }
+
+    document.getElementById('assignment-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('assignment-edit-id').value;
+      const title = document.getElementById('assignment-title').value.trim();
+      const description = document.getElementById('assignment-desc').value.trim();
+      const assignedDate = document.getElementById('assignment-date').value.trim();
+      const rawDeadline = document.getElementById('assignment-deadline').value;
+      const penaltyRule = document.getElementById('assignment-penalty').value.trim();
+
+      const dt = new Date(rawDeadline);
+      const deadlineISO = dt.toISOString();
+      const deadlineText = `ภายในวันที่ ${formatThaiDT(dt)}`;
+
+      await syncAllFromServer(true);
+
+      const nextAssignments = assignments.slice();
+      if (id) {
+        const idx = nextAssignments.findIndex(a => a.id === id);
+        if (idx >= 0) nextAssignments[idx] = { ...nextAssignments[idx], title, description, assignedDate, deadlineISO, deadlineText, penaltyRule };
+      } else {
+        nextAssignments.push({
+          id: 'assign_' + Date.now(),
+          title, description, assignedDate, deadlineISO, deadlineText, penaltyRule,
+          mandatory: true
+        });
+      }
+
+      const ok = await persistDocToCloud('assignments', nextAssignments);
+      if (ok) {
+        assignments = nextAssignments;
+        closeDialog('modal-assignment');
+        renderActiveRoleView();
+        showToast(id ? 'อัปเดตโจทย์งานขึ้นคลาวด์เรียบร้อยแล้ว' : 'เพิ่มโจทย์งานใหม่ขึ้นคลาวด์เรียบร้อยแล้ว', 'success');
+      }
+    });
+
+    // Manual Cloud Force Sync Button
+    document.getElementById('btn-force-sync').addEventListener('click', async function() {
+      await syncAllFromServer(false);
+      showToast('ซิงค์ข้อมูลล่าสุดจากฐานข้อมูลกลางเรียบร้อยแล้ว', 'success');
+    });
+
+    // JSON Export
+    document.getElementById('btn-export-json').addEventListener('click', function() {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), users, assignments, submissions }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `assignment_portal_backup_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ส่งออกข้อมูล JSON เรียบร้อยแล้ว', 'success');
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', handleLogout);
+    document.getElementById('btn-img-mode-file').addEventListener('click', () => switchImgMode('file'));
+    document.getElementById('btn-img-mode-url').addEventListener('click', () => switchImgMode('url'));
+    document.getElementById('btn-vid-mode-url').addEventListener('click', () => switchVidMode('url'));
+    document.getElementById('btn-vid-mode-file').addEventListener('click', () => switchVidMode('file'));
+    document.getElementById('teacher-search-input').addEventListener('input', renderTeacherView);
+    document.getElementById('teacher-task-select').addEventListener('change', renderTeacherView);
+    document.getElementById('admin-user-search').addEventListener('input', renderAdminView);
+    document.getElementById('admin-role-filter').addEventListener('change', renderAdminView);
+
+    // Single Delegated Click Handler
+    document.addEventListener('click', async function(e) {
+      const themeBtn = e.target.closest('[data-theme-set]');
+      if (themeBtn) {
+        setTheme(themeBtn.getAttribute('data-theme-set'));
+        return;
+      }
+
+      const passBtn = e.target.closest('[data-toggle-pass]');
+      if (passBtn) {
+        const inp = document.getElementById(passBtn.getAttribute('data-toggle-pass'));
+        if (inp) {
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          passBtn.textContent = isPwd ? '🙈' : '👁️';
+        }
+        return;
+      }
+
+      const closeBtn = e.target.closest('[data-close-modal]');
+      if (closeBtn) {
+        closeDialog(closeBtn.getAttribute('data-close-modal'));
+        return;
+      }
+
+      const installGuideBtn = e.target.closest('[data-open-install-guide]');
+      if (installGuideBtn) {
+        openDialog('modal-install-guide');
+        return;
+      }
+
+      const navBtn = e.target.closest('[data-nav-key]');
+      if (navBtn) {
+        currentTabKey = navBtn.getAttribute('data-nav-key');
+        renderNavTabs();
+        renderActiveRoleView();
+        return;
+      }
+
+      const submitTaskBtn = e.target.closest('[data-submit-task]');
+      if (submitTaskBtn) {
+        openSubmitModal(submitTaskBtn.getAttribute('data-submit-task'));
+        return;
+      }
+
+      const lightboxTrigger = e.target.closest('[data-lightbox-src]');
+      if (lightboxTrigger) {
+        document.getElementById('lightbox-img').src = lightboxTrigger.getAttribute('data-lightbox-src');
+        openDialog('modal-lightbox');
+        return;
+      }
+
+      const tFilterBtn = e.target.closest('[data-t-filter]');
+      if (tFilterBtn) {
+        teacherFilter = tFilterBtn.getAttribute('data-t-filter');
+        document.querySelectorAll('[data-t-filter]').forEach(b => {
+          b.className = `ui-btn ui-btn-sm ${b.getAttribute('data-t-filter') === teacherFilter ? 'ui-btn-primary' : 'ui-btn-glass'}`;
+        });
+        renderTeacherView();
+        return;
+      }
+
+      const gradeBtn = e.target.closest('[data-grade-sub]');
+      if (gradeBtn) {
+        openGradeModal(gradeBtn.getAttribute('data-grade-sub'));
+        return;
+      }
+
+      const openAssignBtn = e.target.closest('[data-open-assignment]');
+      if (openAssignBtn) {
+        openAssignmentModal(openAssignBtn.getAttribute('data-open-assignment'));
+        return;
+      }
+
+      const openUserBtn = e.target.closest('[data-open-user]');
+      if (openUserBtn) {
+        openUserModal(openUserBtn.getAttribute('data-open-user'), '');
+        return;
+      }
+
+      const openUserRoleBtn = e.target.closest('[data-open-user-role]');
+      if (openUserRoleBtn) {
+        openUserModal('', openUserRoleBtn.getAttribute('data-open-user-role'));
+        return;
+      }
+
+      const editUserBtn = e.target.closest('[data-edit-user]');
+      if (editUserBtn) {
+        openUserModal(editUserBtn.getAttribute('data-edit-user'), '');
+        return;
+      }
+
+      const editStudentBtn = e.target.closest('[data-edit-student]');
+      if (editStudentBtn) {
+        openUserModal(editStudentBtn.getAttribute('data-edit-student'), 'student');
+        return;
+      }
+
+      const revealBtn = e.target.closest('[data-toggle-reveal]');
+      if (revealBtn) {
+        const uid = revealBtn.getAttribute('data-toggle-reveal');
+        revealedIds[uid] = !revealedIds[uid];
+        renderAdminView();
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-copy-user]');
+      if (copyBtn) {
+        const u = users.find(x => x.id === copyBtn.getAttribute('data-copy-user'));
+        if (u) {
+          const txt = `ข้อมูลเข้าสู่ระบบส่งงานออนไลน์\nชื่อผู้ใช้งาน: ${u.name}\nชื่อผู้ใช้ (Username): ${u.username}\nรหัสผ่าน (Password): ${u.password}`;
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast(`คัดลอกข้อมูลเข้าระบบของ "${u.name}" แล้ว`, 'success');
+          } catch (err) {
+            showToast('ไม่สามารถคัดลอกได้', 'error');
+          }
+          document.body.removeChild(ta);
+        }
+        return;
+      }
+
+      const delUserBtn = e.target.closest('[data-delete-user]');
+      if (delUserBtn) {
+        const uid = delUserBtn.getAttribute('data-delete-user');
+        const target = users.find(x => x.id === uid);
+        if (!target || target.username === 'Admin') return;
+        await syncAllFromServer(true);
+        const nextUsers = users.filter(u => u.id !== uid);
+        const ok = await persistDocToCloud('users', nextUsers);
+        if (ok) {
+          users = nextUsers;
+          renderAdminView();
+          showToast(`ลบบัญชี "${target.name}" ออกจากคลาวด์แล้ว`);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
